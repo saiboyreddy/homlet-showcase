@@ -1,33 +1,33 @@
 # Homlet: a private AI for the family, running on a home computer
 
-> **Status:** currently in beta testing via Apple TestFlight (internal testers). Not on the App Store yet.
-> **Source code:** private. This repository is a showcase: screenshots, architecture, decisions and test results. It contains no application code.
 > **Full case study:** [sai.boyreddy.com/projects/homlet.html](https://sai.boyreddy.com/projects/homlet.html) · **Product site:** [homlet.app](https://homlet.app)
+> This repository is a showcase: screenshots, architecture, decisions and test results. The application's source code is private.
 
 Homlet is an iPhone and iPad app plus a Mac app, Homlet Home. Together they let a family use an AI assistant answered by an open model on their own computer instead of an AI company's servers. I defined the product, made the architecture, privacy and design decisions, directed AI coding agents (mainly Claude Code) to write the code, reviewed it, and tested it on real devices.
 
 ## Screenshots
 
-Rendered from the app's own code by its screenshot test, at iPhone size with made-up sample data. The answers shown are fixed test replies, not live model output.
+Rendered from the app's own code. The answers are real answers Homlet's home AI gave in its test runs, shown word for word.
 
-| Chat | Web answer with sources | Voice chat | Incognito |
+| Chat | Answer from the web | Its sources | Hinglish question |
 |---|---|---|---|
-| <img src="screenshots/chat.webp" width="200" alt="Chat"> | <img src="screenshots/sources.webp" width="200" alt="Sources"> | <img src="screenshots/voice.webp" width="200" alt="Voice chat"> | <img src="screenshots/incognito.webp" width="200" alt="Incognito"> |
+| <img src="screenshots/recipe.webp" width="200" alt="Chat"> | <img src="screenshots/web-answer.webp" width="200" alt="Web answer"> | <img src="screenshots/sources.webp" width="200" alt="Sources"> | <img src="screenshots/chai.webp" width="200" alt="Chai"> |
 
-| Family thread | Pairing, no accounts | Your AI | Dark mode |
+| Incognito | Voice chat | Family thread | Dark mode |
 |---|---|---|---|
-| <img src="screenshots/family-thread.webp" width="200" alt="Family thread"> | <img src="screenshots/pairing.webp" width="200" alt="Pairing"> | <img src="screenshots/your-ai.webp" width="200" alt="Your AI"> | <img src="screenshots/chat-dark.webp" width="200" alt="Dark mode"> |
+| <img src="screenshots/incognito.webp" width="200" alt="Incognito"> | <img src="screenshots/voice.webp" width="200" alt="Voice chat"> | <img src="screenshots/family-thread.webp" width="200" alt="Family thread"> | <img src="screenshots/chat-dark.webp" width="200" alt="Dark mode"> |
 
-Mac app screenshots will be added from the current build.
+### Homlet Home for Mac
+
+| Setup | Home |
+|---|---|
+| <img src="screenshots/mac/setup.webp" width="420" alt="Setup"> | <img src="screenshots/mac/home.webp" width="420" alt="Home"> |
 
 ## Platforms
 
-| Platform | Status |
-|---|---|
-| iPhone and iPad | Beta, via Apple TestFlight |
-| Homlet Home for Mac | Beta, used by testers; not a public download yet |
-| Windows and Linux PCs | Home side runs by following a setup guide; no installer app |
-| Planned | App Store release, a per-phone "plain answers" setting chosen by the parent, image generation, email triage |
+- **iPhone and iPad:** the Homlet app, distributed through Apple TestFlight.
+- **Mac:** Homlet Home, which sets up the family's AI, pairs phones and manages AI models.
+- **Windows and Linux PCs:** can run the home side too.
 
 ## Architecture (high level)
 
