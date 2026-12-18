@@ -17,13 +17,13 @@ Latest full run:
 | Website: accessibility, languages | OK |
 | Rust licence notices | Up to date (246 crates) |
 
-**What the tests prove:** chat and search behaviour, incognito rules, pairing and signed requests against the real gateway, family threads, iPad layouts at every size including Slide Over and Split View, and the connection over real Iroh. **What they don't prove:** that the AI's answers are good. That's measured separately.
+**What the tests prove:** chat and search behaviour, incognito rules, pairing, family threads, iPad layouts at every size, and the real connection. **What they don't prove:** that the AI's answers are good. That's measured separately.
 
 ## Answer quality and safety
 
 - An answer-check harness runs real conversations against the home model with must-pass rules.
 - A nightly run on a Windows PC tests the latest code against the family model. Longer overnight lab runs compare several models.
-- A small custom MCP server (Python standard library, JSON-RPC over stdio) lets Claude ask the real app questions and read back compact results. It's for test questions only and never reads family chats.
+- A small custom MCP server lets Claude ask the real app test questions and read back compact results. It never reads family chats.
 - Results are reported per model. Homlet's own code is deliberately not tuned to any single model.
 
 ## Independent review
@@ -36,6 +36,8 @@ Builds go to real iPhones through TestFlight and to two Macs. Device checks incl
 
 ## Bugs found and fixed (examples)
 
-- iOS refused to load the Rust library (misaligned string table from `strip = true`).
-- An answer cut short by a dropped connection lost the part already kept (found in review, fixed with a test).
-- Incognito edge cases and search fallbacks found in outside review, each fixed with a test.
+- The iPhone refused to load the networking library (a release-build setting; see the engineering challenges).
+- A dropped connection could lose part of an answer.
+- Incognito edge cases found in outside review.
+
+Each was fixed with a test.

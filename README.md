@@ -29,16 +29,15 @@ Mac app screenshots will be added from the current build.
 | Windows and Linux PCs | Home side runs by following a setup guide; no installer app |
 | Planned | App Store release, a per-phone "plain answers" setting chosen by the parent, image generation, email triage |
 
-## Architecture
+## Architecture (high level)
 
-![Homlet architecture](docs/architecture.svg)
+![Homlet at a high level](docs/architecture.svg)
 
-- **Phone app:** Flutter and Dart, in five languages. Chat history is kept on the phone and speech is turned into text on the device.
-- **Connection:** Homlet Connect, a Rust crate built on [Iroh](https://www.iroh.computer/) (QUIC), called from Dart through FFI. It connects directly or through Iroh's free public relays, with Tailscale as a fallback. Every request is still signed with the phone's pairing key and checked by the gateway on the Mac.
-- **Mac (Homlet Home):** installs and supervises Ollama (open models), SearXNG (web search), the gateway and the family-threads service as launchd agents. Downloads are pinned to versions and checked against published checksums.
-- **Other AI servers:** optionally, a phone can use Open WebUI, LM Studio or a cloud key (OpenRouter, OpenAI) through an OpenAI-compatible API.
+- **Apps:** Flutter and Dart for iPhone, iPad and macOS, in five languages. The networking layer is written in Rust.
+- **AI:** open models running locally on the family's computer. It also works with AI servers the person already runs, through OpenAI-compatible APIs.
+- **Principles:** no accounts, nothing open to the internet, no server of mine in the path, every request checked by the family's Mac, and voice that fails closed.
 
-More detail: [docs/engineering-challenges.md](docs/engineering-challenges.md) · [docs/testing.md](docs/testing.md)
+Implementation details are deliberately left out of this public repository. More: [docs/engineering-challenges.md](docs/engineering-challenges.md) · [docs/testing.md](docs/testing.md)
 
 ## How it was built
 
@@ -46,4 +45,4 @@ Claude Code wrote most of the code to my specifications. A second Claude model r
 
 ## Technology
 
-Flutter · Dart · Rust · Iroh · Ollama · SearXNG · CloudKit · Python (lab tooling) · PowerShell (nightly runs) · Claude Code
+Flutter · Dart · Rust · local open models · Python (lab tooling) · Claude Code

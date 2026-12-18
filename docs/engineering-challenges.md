@@ -1,35 +1,33 @@
 # Engineering challenges
 
-Three problems from Homlet, with the options I considered, what I decided and how the result was checked.
+Three problems from Homlet: the options I considered, what I decided and how I checked the result. Implementation details are deliberately left out.
 
 ## 1. Reaching the home computer without a VPN app or a server of mine
 
-**Problem.** The first version needed Tailscale on every phone and on the Mac. Asking a non-technical family member to install and sign in to a VPN app was the biggest setup hurdle.
+**Problem.** The first version needed a VPN app on every phone. Asking a non-technical family member to install and sign in to one was the biggest setup hurdle.
 
-**Options.** Keep Tailscale; run my own relay on my web host; pay for a relay service; or use a peer-to-peer library with free public relays.
+**Options.** Keep the VPN; run my own relay server; pay for a relay service; or a peer-to-peer approach.
 
-**Decision.** Iroh, a Rust peer-to-peer library over QUIC, using its free public relays, with Tailscale kept as an optional fallback. I ruled out my own relay because it would have seen every family's home IP address.
+**Decision.** Peer-to-peer, with the VPN kept as an optional fallback. I ruled out my own relay because it would have seen every family's home IP address. Security doesn't depend on the connection: the Mac still checks every request, whichever way it arrives.
 
-**Implementation.** A Rust crate (`homlet_connect`) called from Dart through FFI and compiled by a Dart build hook. Iroh only carries bytes: every request is still signed with the phone's pairing key and checked by the Mac's gateway, so security doesn't depend on the tunnel.
+**Validation.** Automated tests over the real connection, then real devices: an iPhone with the VPN switched off joined the Mac and chatted on home Wi-Fi and on cellular.
 
-**Validation.** Tests run the real gateway over real Iroh. On real devices, an iPhone with Tailscale switched off joined the Mac and chatted over home Wi-Fi and cellular.
+## 2. When "it builds" isn't "it runs"
 
-## 2. A Rust library that built fine but iOS refused to load
+**Problem.** The networking library built and passed its tests on the Mac, but the iPhone refused to load it.
 
-**Problem.** The connection library built and passed its tests on the Mac, but on the iPhone the app couldn't load it ("mis-aligned LINKEDIT string pool").
+**Options.** Pin an older compiler, change the toolchain, or find out exactly what the release build did to the binary.
 
-**Options.** Pin an older Rust compiler, change the linker, or find what the release profile did to the binary.
+**Decision.** Investigate rather than work around it. The cause was a release-build setting that left part of the binary misaligned for iOS. The fix was one line.
 
-**Decision.** Traced it to `strip = true` in the Cargo release profile, which left the symbol string table misaligned for iOS. I turned stripping off in Cargo and let Flutter's own build step strip the binary, which keeps the alignment.
-
-**Validation.** Inspected the built framework with `llvm-objdump`, then repeated the device test. I also noted that the build-hook cache ignores `Cargo.toml` changes and has to be cleared by hand.
+**Validation.** Inspected the built binary to confirm, then repeated the device test.
 
 ## 3. Emergency help: a missed emergency is worse than a false alarm
 
-**Problem.** When a message describes someone in danger, Homlet shows a help card with the local emergency number. The decision comes from a small structured check run by the home model, and Homlet can't control which model a family installs.
+**Problem.** When a message describes someone in danger, Homlet shows a help card with the local emergency number. The check runs on whatever model the family installed, which Homlet can't control.
 
-**Options.** Keywords (brittle); one model call with strict rules (precise, but it missed real emergencies); or a looser rule that accepts some false alarms.
+**Options.** Keywords (brittle); a strict check (precise, but it missed real emergencies); or a looser one that accepts some false alarms.
 
-**Decision.** A guard that hides real emergencies goes, and an occasional false card is acceptable. Short follow-ups are read both on their own and together with the previous message, and a card shows if either reading finds an emergency.
+**Decision.** A guard that hides real emergencies goes, and an occasional false card is acceptable.
 
-**Validation.** Lab run of 150 emergency and 88 ordinary messages on two models. With the looser rule, Qwen 3.5 9B caught 148 of 150 with 1 false alarm, and Qwen3 8B caught 143 with 4. For 30 short follow-up emergencies, reading them together with the previous message caught 29 and 28, against 19 and 18 when read alone, with no false cards on 15 ordinary follow-ups. This change is in testing for the next beta build.
+**Validation.** Measured on a set of 150 emergency and 88 ordinary messages across two models. The best setting caught 148 of 150 with 1 false alarm. Measuring also overturned a reviewer's proposed fix that would have missed about a third of short follow-up emergencies.
