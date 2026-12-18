@@ -13,11 +13,11 @@ Latest full run:
 | Static analysis | No issues |
 | Tests, full build | 1,319 passed |
 | Tests, family build (no email features) | 1,273 passed, 5 skipped (email-only) |
-| Accessibility: 44-pt targets, labels, text at 1×, 2×, 3× | No findings |
+| Automated accessibility checks: 44-pt targets, labels, text at 1×, 2×, 3× | No findings |
 | Website: accessibility, languages | OK |
 | Rust licence notices | Up to date (246 crates) |
 
-**What the tests prove:** chat and search behaviour, incognito rules, pairing, family threads, iPad layouts at every size, and the real connection. **What they don't prove:** that the AI's answers are good. That's measured separately.
+**What the tests verify:** chat and search behaviour, incognito rules, pairing, family threads, iPad layouts at every size, and the real connection. **What they don't judge:** that the AI's answers are good. That's measured separately.
 
 ## Answer quality and safety
 
@@ -26,7 +26,7 @@ Latest full run:
 - A small custom MCP server lets Claude ask the real app test questions and read back compact results. It never reads family chats.
 - Results are reported per model. Homlet's own code is deliberately not tuned to any single model.
 
-## Independent review
+## Separate AI-assisted review
 
 12 code reviews by a second Claude model in fresh sessions, plus earlier reviews by ChatGPT. Every finding is checked against the code before anything changes, and confirmed bugs get a regression test.
 

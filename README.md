@@ -3,7 +3,7 @@
 > **Full case study:** [sai.boyreddy.com/projects/homlet.html](https://sai.boyreddy.com/projects/homlet.html) · **Product site:** [homlet.app](https://homlet.app)
 > This repository is a showcase: screenshots, architecture, decisions and test results. The application's source code is private.
 
-Homlet is an iPhone and iPad app plus a Mac app, Homlet Home. Together they let a family use an AI assistant answered by an open model on their own computer instead of an AI company's servers. I defined the product, made the architecture, privacy and design decisions, directed AI coding agents (mainly Claude Code) to write the code, reviewed it, and tested it on real devices.
+Homlet is an iPhone and iPad app plus a Mac app, Homlet Home. Together they let a family use an AI assistant answered by an open model on their own computer instead of an AI company's servers. I defined the product, made the architecture, privacy and design decisions, built it with AI coding agents as part of my workflow, and tested it on real devices.
 
 ## Screenshots
 
@@ -35,13 +35,13 @@ Rendered from the app's own code. The answers are real answers Homlet's home AI 
 
 - **Apps:** Flutter and Dart for iPhone, iPad and macOS, in five languages. The networking layer is written in Rust.
 - **AI:** open models running locally on the family's computer. It also works with AI servers the person already runs, through OpenAI-compatible APIs.
-- **Principles:** no accounts, nothing open to the internet, no server of mine in the path, every request checked by the family's Mac, and voice that fails closed.
+- **Principles:** no accounts, no publicly exposed ports needed for the standard setup, no server of mine handling family conversations, every request checked by the family's Mac, and voice that fails closed.
 
 Implementation details are deliberately left out of this public repository. More: [docs/engineering-challenges.md](docs/engineering-challenges.md) · [docs/testing.md](docs/testing.md)
 
 ## How it was built
 
-Claude Code wrote most of the code to my specifications. A second Claude model reviewed changes in fresh sessions, and ChatGPT handled visual design proposals and some delegated jobs. I set the requirements and the rules the app must never break, made the decisions, judged every review finding, and tested on real devices. The workflow, with sanitized examples, is in [ai-native-development](https://github.com/saiboyreddy/ai-native-development).
+I set the requirements and the rules the app must never break, made the product and architecture decisions, judged every review finding, and tested on real devices. Claude Code implemented code and tests to my specifications, a second AI model provided separate code reviews, and ChatGPT contributed visual design proposals. The workflow, with sanitized examples, is in [ai-native-development](https://github.com/saiboyreddy/ai-native-development).
 
 ## Technology
 
