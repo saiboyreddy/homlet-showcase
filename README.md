@@ -8,7 +8,7 @@ Homlet is an iPhone and iPad app plus a Mac app, Homlet Home. Together they let 
 
 ## Screenshots
 
-Rendered from the app's own code by its screenshot test (14 Dec 2026), at iPhone size with made-up sample data. The answers shown are fixed test replies, not live model output.
+Rendered from the app's own code by its screenshot test, at iPhone size with made-up sample data. The answers shown are fixed test replies, not live model output.
 
 | Chat | Web answer with sources | Voice chat | Incognito |
 |---|---|---|---|

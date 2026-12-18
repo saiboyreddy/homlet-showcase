@@ -32,4 +32,4 @@ Three problems from Homlet, with the options I considered, what I decided and ho
 
 **Decision.** A guard that hides real emergencies goes, and an occasional false card is acceptable. Short follow-ups are read both on their own and together with the previous message, and a card shows if either reading finds an emergency.
 
-**Validation.** Lab run of 150 emergency and 88 ordinary messages on two models (18 Dec 2026). With the looser rule, Qwen 3.5 9B caught 148 of 150 with 1 false alarm, and Qwen3 8B caught 143 with 4. For 30 short follow-up emergencies, reading them together with the previous message caught 29 and 28, against 19 and 18 when read alone, with no false cards on 15 ordinary follow-ups. This change is in testing for the next beta build.
+**Validation.** Lab run of 150 emergency and 88 ordinary messages on two models. With the looser rule, Qwen 3.5 9B caught 148 of 150 with 1 false alarm, and Qwen3 8B caught 143 with 4. For 30 short follow-up emergencies, reading them together with the previous message caught 29 and 28, against 19 and 18 when read alone, with no false cards on 15 ordinary follow-ups. This change is in testing for the next beta build.

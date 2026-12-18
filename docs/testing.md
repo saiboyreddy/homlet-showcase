@@ -6,7 +6,7 @@ All numbers come from the private repository's logs and lab files, with their da
 
 `check.sh` runs static analysis, both app configurations' test suites, accessibility checks, website checks and licence checks, and ends with `RESULT: OK` or `RESULT: PROBLEMS`.
 
-Last full run, 13 Dec 2026:
+Latest full run:
 
 | Check | Result |
 |---|---|
@@ -37,5 +37,5 @@ Builds go to real iPhones through TestFlight and to two Macs. Device checks incl
 ## Bugs found and fixed (examples)
 
 - iOS refused to load the Rust library (misaligned string table from `strip = true`).
-- An answer cut short by a dropped connection lost the part already kept (found and fixed 18 Dec 2026).
+- An answer cut short by a dropped connection lost the part already kept (found in review, fixed with a test).
 - Incognito edge cases and search fallbacks found in outside review, each fixed with a test.
